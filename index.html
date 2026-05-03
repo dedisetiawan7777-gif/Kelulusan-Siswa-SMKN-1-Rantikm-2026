@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pengumuman Kelulusan 2026</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #1e3c72, #2a5298);
+        color: white;
+        text-align: center;
+        padding: 50px;
+    }
+    .box {
+        background: white;
+        color: black;
+        padding: 30px;
+        border-radius: 10px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+    input {
+        padding: 10px;
+        width: 70%;
+        margin-top: 10px;
+    }
+    button {
+        padding: 10px 20px;
+        background: #2a5298;
+        color: white;
+        border: none;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    .hasil {
+        margin-top: 20px;
+        font-size: 18px;
+    }
+    .lulus {
+        color: green;
+        font-weight: bold;
+    }
+    .tidak {
+        color: red;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h1>PENGUMUMAN KELULUSAN</h1>
+<h3>SMK Tahun 2026</h3>
+
+<div class="box">
+    <p>Masukkan NIS Anda:</p>
+    <input type="text" id="nis" placeholder="Contoh: 12345">
+    <br>
+    <button onclick="cekKelulusan()">CEK HASIL</button>
+
+    <div class="hasil" id="hasil"></div>
+</div>
+
+<script>
+const dataSiswa = [
+    {nis: "1", nama: "WALAN SAPUTRA", status: "LULUS"},
+    {nis: "12", nama: "MAHES YOGI", status: "LULUS"}
+    {nis: "123", nama: "DRAIF EKOSAPUTRA", status: "LULUS"}
+    {nis: "1234", nama: "NOVAN GEORDANO", status: "LULUS"}
+    {nis: "12345", nama: "RANGGA", status: "TIDAK LULUS"}
+    {nis: "123456", nama: "AMBRI", status: "TIDAK LULUS"}
+];
+
+function cekKelulusan() {
+    const nis = document.getElementById("nis").value;
+    const hasil = document.getElementById("hasil");
+
+    const siswa = dataSiswa.find(s => s.nis === nis);
+
+    if (siswa) {
+        if (siswa.status === "LULUS") {
+            hasil.innerHTML = `
+                Nama: ${siswa.nama}<br>
+                Status: <span class="lulus">LULUS</span><br>
+                Selamat! Anda dinyatakan lulus.
+            `;
+        } else {
+            hasil.innerHTML = `
+                Nama: ${siswa.nama}<br>
+                Status: <span class="tidak">TIDAK LULUS</span>
+            `;
+        }
+    } else {
+        hasil.innerHTML = "Data tidak ditemukan!";
+    }
+}
+</script>
+
+</body>
+</html>
